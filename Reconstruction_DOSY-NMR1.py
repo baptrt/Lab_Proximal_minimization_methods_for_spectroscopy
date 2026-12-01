@@ -13,7 +13,7 @@ def create_time_vector(T_min : float = 1, T_max : float = 1000, num_points : int
 
 # Plot x fucntion of T with log scale
 
-x = read_data('x.txt')
+x = read_data('data/x.txt')
 T_max = 1000
 T_min = 1
 
@@ -27,3 +27,5 @@ if __name__ == "__main__":
     plt.title('x function of T with log scale')
     plt.grid()
     plt.show()
+    save_path = 'out/x_function_of_T.png'
+    plt.savefig(save_path)
