@@ -83,7 +83,7 @@ if __name__ == "__main__":
 
 
 # Part 2 - Comparison of regularization strategies
-# (the mathematical answers are in reponses_partie2.md)
+# (the mathematical answers are in reponses.md)
 
 # Q4. Normalized quadratic error
 
