@@ -4,17 +4,7 @@ The code is in `Reconstruction_DOSY-NMR1.py`.
 
 ## 1. Generation of synthetic data
 
-### Q1. Original signal
 
-The signal $x \in \mathbb{R}^N$, $N = 200$, is read from `data/x.txt`.
-
-### Q2. Exponential sampling of $T$
-
-$$
-(\forall n \in \{1, \dots, N\}) \quad T^{(n)} = T_{\min} \exp\left(-(n-1)\,\frac{\log(T_{\min}/T_{\max})}{N-1}\right), \qquad T_{\min} = 1, \; T_{\max} = 1000,
-$$
-
-so $T$ goes from $T^{(1)} = 1$ to $T^{(N)} = 1000$.
 
 ### Q3. Original signal $x$ as a function of $T$
 
@@ -22,25 +12,6 @@ so $T$ goes from $T^{(1)} = 1$ to $T^{(N)} = 1000$.
 
 The signal is made of two peaks, around $T \approx 4$ and $T \approx 30$.
 
-### Q4. Regular sampling of $t$
-
-$$
-(\forall m \in \{1, \dots, M\}) \quad t^{(m)} = t_{\min} + \frac{m-1}{M-1}\,(t_{\max} - t_{\min}), \qquad M = 50, \; t_{\min} = 0, \; t_{\max} = 1.5.
-$$
-
-### Q5. Matrix $K$
-
-$$
-(\forall m, n) \quad K^{(m,n)} = \exp\left(-T^{(n)} t^{(m)}\right), \qquad K \in \mathbb{R}^{50 \times 200}.
-$$
-
-### Q6. Noisy data
-
-$$
-y = Kx + w, \qquad w \sim \mathcal{N}(0, \sigma^2 I_M), \qquad \sigma = 0.01\, z^{(1)} \text{ with } z = Kx.
-$$
-
-Since $t^{(1)} = 0$, $z^{(1)} = \sum_n x^{(n)} = 1$, so $\sigma = 0.01$.
 
 ### Q7. Noisy data $y$ as a function of $t$
 
@@ -60,7 +31,8 @@ $$
 
 with $K \in \mathbb{R}^{M \times N}$, $M = 50$, $N = 200$.
 
-**Forward-backward algorithm (course, slides 25–26 of `cours_ECP_fixed_point.pdf`).** Let $f_2 \in \Gamma_0(\mathbb{R}^N)$ and let $f_1 \in \Gamma_0(\mathbb{R}^N)$ be differentiable with a $\nu$-Lipschitz gradient, with $\operatorname{Argmin}(f_1 + f_2) \neq \emptyset$. Let $\gamma \in \,]0, 2/\nu[$, $\delta = 2 - \frac{\gamma\nu}{2}$ and $\lambda_n \in [0, \delta]$ with $\sum_n \lambda_n(\delta - \lambda_n) = +\infty$. Then the iterates
+**Forward-backward algorithm** 
+Let $f_2 \in \Gamma_0(\mathbb{R}^N)$ and let $f_1 \in \Gamma_0(\mathbb{R}^N)$ be differentiable with a $\nu$-Lipschitz gradient, with $\operatorname{Argmin}(f_1 + f_2) \neq \emptyset$. Let $\gamma \in \,]0, 2/\nu[$, $\delta = 2 - \frac{\gamma\nu}{2}$ and $\lambda_n \in [0, \delta]$ with $\sum_n \lambda_n(\delta - \lambda_n) = +\infty$. Then the iterates
 
 $$
 y_n = x_n - \gamma \nabla f_1(x_n), \qquad x_{n+1} = x_n + \lambda_n \big(\operatorname{prox}_{\gamma f_2}(y_n) - x_n\big)
