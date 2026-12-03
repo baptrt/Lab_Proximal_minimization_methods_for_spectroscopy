@@ -1,0 +1,4 @@
+Regularization                 best beta   E(x_hat, x)
+Smoothness                      2.21e+01        0.4641
+Smoothness + constraints        8.86e-01        0.1466
+Sparsity                        2.88e+00        1.2851
