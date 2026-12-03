@@ -207,14 +207,12 @@ The converged solution is a single spike, with an error $> 1$ (worse than $\hat{
 
 ### Conclusion
 
-| Regularization | Best β | $E(\hat{x}, x)$ |
-|---|---|---|
-| Smoothness | 22.1 | 0.464 |
-| Smoothness + constraints | 0.886 | **0.147** |
-| Sparsity | 2.88 | 1.285 |
+
+
+![](out/results.txt)
 
 ![](out/comparison.png)
 
 - **Smoothness**: simple closed form, but the peaks are flattened and $\hat{x}$ has negative values.
-- **Smoothness + constraints**: the best reconstruction. Adding the constraints (prior information on the range of $x$) removes the negative values and keeps the two peaks.
+- **Smoothness + constraints**: the best reconstruction (lowest normalized quadratic error). Adding the constraints (prior information on the range of $x$) removes the negative values and keeps the two peaks.
 - **Sparsity**: not adapted. The true $x$ is made of two wide peaks, not of a few spikes, so the $\ell_1$ prior concentrates the mass on one or two points.
