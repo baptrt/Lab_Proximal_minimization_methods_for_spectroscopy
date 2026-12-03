@@ -3,6 +3,8 @@ import matplotlib.pyplot as plt
 
 np.random.seed(0)
 
+# Part 2 - Generation of synthetic data
+
 def read_data(filename : str) -> np.ndarray:
     data = np.loadtxt(filename)
     return data
@@ -56,7 +58,7 @@ def construct_matrix_K(T : np.ndarray, t : np.ndarray) -> np.ndarray:
 
 K = construct_matrix_K(T, create_regular_time_vector())
 
-# Q6. Simuate data according to model (2)
+# Q6. Simulate data according to model (2)
 
 def simulate_data(K : np.ndarray, x : np.ndarray, noise_std : float) -> np.ndarray:
     y = K @ x
@@ -82,7 +84,7 @@ if __name__ == "__main__":
     plt.show()
 
 
-# Part 2 - Comparison of regularization strategies
+# Part 3 - Comparison of regularization strategies
 # (the mathematical answers are in reponses.md)
 
 # Q4. Normalized quadratic error
